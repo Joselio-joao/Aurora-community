@@ -78,13 +78,19 @@
                         </div>
                     </div>
 
-                    <div class="management-stats" aria-label="Resumo das coleções">
+                    <nav class="management-section-nav" aria-label="Navegação da Gestão">
+                        <a href="#gestao-resumo">Resumo</a>
+                        <a href="#gestao-colecoes">Coleções</a>
+                        <a href="#gestao-ficheiros">Ficheiros do projecto</a>
+                    </nav>
+
+                    <div id="gestao-resumo" class="management-stats" aria-label="Resumo das coleções">
                         <div class="stat-card"><span>Total</span><strong id="stat-total">0</strong></div>
                         <div class="stat-card"><span>Publicadas</span><strong id="stat-published">0</strong></div>
                         <div class="stat-card"><span>Arquivadas</span><strong id="stat-archived">0</strong></div>
                     </div>
 
-                    <div class="management-list-toolbar">
+                    <div id="gestao-colecoes" class="management-list-toolbar">
                         <label class="search-field"><span class="sr-only">Pesquisar no inventário</span><input id="management-search" type="search" placeholder="Pesquisar no inventário…"></label>
                         <select id="management-status" aria-label="Filtrar por estado"><option value="all">Todos os estados</option><option value="published">Publicadas</option><option value="archived">Arquivadas</option></select>
                         <div class="file-actions"><button id="export-data" type="button" class="btn btn-quiet">Exportar JSON</button><label class="btn btn-quiet file-button">Importar JSON<input id="import-data" type="file" accept="application/json,.json" hidden></label></div>
@@ -92,7 +98,7 @@
                     <p id="management-message" class="form-message" role="status"></p>
                     <div id="management-list" class="management-list"></div>
 
-                    <section class="file-workspace" aria-labelledby="file-workspace-title">
+                    <section id="gestao-ficheiros" class="file-workspace" aria-labelledby="file-workspace-title">
                         <div class="workspace-heading">
                             <div>
                                 <span class="section-tag">Publicação GitHub</span>
