@@ -1654,3 +1654,109 @@ img { display: block; }
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Aurora Community — navegação horizontal das colecções */
+.collections-page .collections-horizontal-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0.15rem 1.1rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.15rem;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(57, 123, 119, 0.42) transparent;
+}
+.collections-page .collections-horizontal-track .collection-card {
+    flex: 0 0 clamp(245px, 31vw, 320px);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+.collections-page .collections-horizontal-track .collection-card-cover {
+    height: 170px;
+    flex-basis: 170px;
+}
+@media (max-width: 760px) {
+    .collections-page .collections-horizontal-track {
+        gap: 0.75rem;
+        margin-inline: -0.85rem;
+        padding-inline: 0.85rem;
+        scroll-padding-inline: 0.85rem;
+    }
+    .collections-page .collections-horizontal-track .collection-card {
+        flex-basis: min(78vw, 285px);
+    }
+    .collections-page .collections-horizontal-track .collection-card-cover {
+        height: 145px;
+        flex-basis: 145px;
+    }
+}
+.collections-page .collections-horizontal-track:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* Gestão — atalhos horizontais entre áreas do painel */
+.management-section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    margin: 1.1rem 0 1.35rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(23, 55, 70, 0.12);
+    background: rgba(242, 247, 244, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.management-section-nav::-webkit-scrollbar { display: none; }
+.management-section-nav a {
+    flex: 0 0 auto;
+    padding: 0.62rem 0.95rem;
+    border: 1px solid rgba(23, 55, 70, 0.14);
+    border-radius: 6px;
+    color: #40535a;
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+.management-section-nav a:hover,
+.management-section-nav a:focus-visible {
+    color: #173746;
+    border-color: rgba(57, 123, 119, 0.42);
+    background: rgba(57, 123, 119, 0.09);
+}
+#gestao-resumo, #gestao-colecoes, #gestao-ficheiros { scroll-margin-top: 5.5rem; }
+
+/* Perfis da direcção sem fotografias: foco na função e na informação */
+.leadership-grid .leader-card {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+.leadership-grid .leader-card-content {
+    width: 100%;
+    align-items: flex-start;
+    padding: 1.2rem 1.25rem 1.35rem;
+}
+.leadership-grid .leader-card h3 { margin-top: 0.45rem; }
+@media (max-width: 520px) {
+    .leadership-grid .leader-card {
+        display: flex;
+        align-items: flex-start;
+        text-align: left;
+    }
+    .leadership-grid .leader-card-content { padding: 1rem 1.1rem; }
+}
