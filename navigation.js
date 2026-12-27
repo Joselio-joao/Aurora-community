@@ -105,7 +105,8 @@
     }
   });
 
-  window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
-    if (event.matches) closeMenu(false);
-  });
+  const desktopQuery = window.matchMedia("(min-width: 761px)");
+  const handleDesktopChange = (event) => { if (event.matches) closeMenu(false); };
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", handleDesktopChange);
+  else if (desktopQuery.addListener) desktopQuery.addListener(handleDesktopChange);
 })();
