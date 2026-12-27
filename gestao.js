@@ -9,7 +9,7 @@ let sessionCollections = [];
 let repositoryFiles = [];
 let currentFilePath = '';
 let currentFileSha = '';
-const GITHUB_REPOSITORY = { owner: 'auroracommunityAO', repo: 'AC', branch: 'main' };
+const GITHUB_REPOSITORY = { owner: 'Joselio-joao', repo: 'Aurora-community', branch: 'main' };
 const PUBLIC_COLLECTIONS_FILE = 'content/colecoes.json';
 const normalize = (value = '') => String(value).trim().toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const uid = () => `collection-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -326,7 +326,7 @@ async function githubFilesApi(action, payload = {}) {
   }
   if (!response.ok) {
     if (response.status === 401) throw new Error('Token GitHub inválido ou expirado. Gere um token novo e tente novamente.');
-    if (response.status === 403) throw new Error('GitHub recusou a operação. Confirme Contents: Read and write e o acesso ao repositório auroracommunityAO/AC.');
+    if (response.status === 403) throw new Error('GitHub recusou a operação. Confirme Contents: Read and write e o acesso ao repositório ${GITHUB_REPOSITORY.owner}/${GITHUB_REPOSITORY.repo}.');
     if (response.status === 404) throw new Error('Repositório ou caminho não encontrado. Confirme o token, a conta e a branch main.');
     if (response.status === 409) throw new Error('O ficheiro mudou no GitHub entretanto. Actualize o inventário, abra novamente o ficheiro e tente publicar outra vez.');
     if (response.status === 422) throw new Error(result.message || 'O GitHub não aceitou o conteúdo ou o caminho indicado.');
@@ -378,7 +378,7 @@ async function verifyGithubToken(token) {
     throw new Error('Não foi possível contactar o GitHub. Verifique a ligação, extensões de bloqueio e tente novamente.');
   }
   if (response.status === 401) throw new Error('Token GitHub inválido ou expirado.');
-  if (response.status === 404) throw new Error('O token não tem acesso ao repositório auroracommunityAO/AC ou o repositório não existe.');
+  if (response.status === 404) throw new Error('O token não tem acesso ao repositório ${GITHUB_REPOSITORY.owner}/${GITHUB_REPOSITORY.repo} ou o repositório não existe.');
   if (response.status === 403) throw new Error('GitHub recusou o token. Confirme a aprovação e as permissões do token.');
   if (!response.ok) throw new Error(result.message || 'Não foi possível validar o token GitHub.');
   if (!result.permissions?.push) throw new Error('O token foi aceite, mas não tem permissão de escrita. Active Contents: Read and write.');
