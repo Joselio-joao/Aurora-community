@@ -2000,3 +2000,53 @@ main { min-width: 0; }
   .site-header .menu-toggle { display: none !important; }
   .site-header .header-nav { display: flex !important; }
 }
+
+
+/* PATCH 2026-12-28 — preservar o Liquid Glass original da Aurora */
+@media (max-width: 760px) {
+  .home-page .site-header {
+    position: absolute !important;
+    top: 1.15rem !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100% - 2rem) !important;
+    max-width: 720px !important;
+    margin: 0 !important;
+    padding: .55rem .75rem !important;
+    transform: translateX(-50%) !important;
+    border: 1px solid rgba(255,255,255,.82) !important;
+    border-radius: 999px !important;
+    background: rgba(245,248,250,.72) !important;
+    box-shadow: 0 10px 32px rgba(8,20,28,.16), inset 0 1px 0 rgba(255,255,255,.72) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(125%) !important;
+    backdrop-filter: blur(26px) saturate(125%) !important;
+  }
+  .home-page .site-header .header-container {
+    min-height: 48px !important;
+    gap: 12px !important;
+  }
+  .home-page .site-header .brand-link {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  .home-page .site-header .brand-logo {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    box-shadow: none !important;
+  }
+  .home-page .site-header .brand-title { color: #17212b !important; }
+  .home-page .site-header .menu-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    border: 1px solid rgba(30,45,55,.16) !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.28) !important;
+    color: #17212b !important;
+  }
+  .home-page .site-header .menu-toggle span {
+    background: currentColor !important;
+  }
+}
