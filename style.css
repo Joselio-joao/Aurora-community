@@ -2050,3 +2050,20 @@ main { min-width: 0; }
     background: currentColor !important;
   }
 }
+
+
+/* PATCH 2026-12-28 — painel lateral alinhado ao lado do botão de menu */
+@media (max-width: 760px) {
+  .aurora-mobile-navigation {
+    inset: 0 0 0 auto !important;
+    left: auto !important;
+    right: 0 !important;
+    border-right: 0 !important;
+    border-left: 1px solid rgba(148, 163, 184, .2) !important;
+    box-shadow: -18px 0 55px rgba(0, 0, 0, .24) !important;
+    transform: translateX(105%) !important;
+  }
+  .aurora-mobile-navigation.is-open {
+    transform: translateX(0) !important;
+  }
+}
