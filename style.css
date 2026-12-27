@@ -1912,3 +1912,91 @@ main { min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   .menu-toggle span, .aurora-mobile-navigation, .aurora-mobile-navigation > a { transition: none !important; }
 }
+
+
+/* PATCH 2026-12-28 — navegação compacta, sem quebra de linha no telemóvel */
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; }
+  .site-header,
+  .site-header.home-header,
+  .site-header:not(.home-header) {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    z-index: 100 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: calc(.55rem + env(safe-area-inset-top)) 1rem .55rem !important;
+    transform: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(29, 41, 40, .12) !important;
+    border-radius: 0 !important;
+    background: rgba(255, 253, 248, .97) !important;
+    box-shadow: 0 4px 16px rgba(20, 42, 32, .07) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    backdrop-filter: blur(16px) !important;
+  }
+  .site-header .header-container {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .site-header .brand-link {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .site-header .brand-logo,
+  .site-header.home-header .brand-logo {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  .site-header .brand-title,
+  .site-header.home-header .brand-title {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    color: #173b32 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: .82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -.02em !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .site-header .header-nav,
+  .site-header.home-header .header-nav,
+  .site-header:not(.home-header) .header-nav {
+    display: none !important;
+  }
+  .site-header .menu-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    border: 1px solid rgba(23, 59, 50, .2) !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: #173b32 !important;
+  }
+  .home-page .site-header { top: 0 !important; }
+  .home-page .home-hero { min-height: 68svh; }
+  .home-page .home-hero-content { margin-top: 1.5rem !important; }
+}
+@media (min-width: 761px) {
+  .site-header .menu-toggle { display: none !important; }
+  .site-header .header-nav { display: flex !important; }
+}
