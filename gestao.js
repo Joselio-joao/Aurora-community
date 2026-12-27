@@ -9,7 +9,7 @@ let sessionCollections = [];
 let repositoryFiles = [];
 let currentFilePath = '';
 let currentFileSha = '';
-const GITHUB_REPOSITORY = { owner: 'auroracommunityAO', repo: 'AC', branch: 'main' };
+const GITHUB_REPOSITORY = { owner: 'Joselio-joao', repo: 'Aurora-community', branch: 'main' };
 const PUBLIC_COLLECTIONS_FILE = 'content/colecoes.json';
 const normalize = (value = '') => String(value).trim().toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const uid = () => `collection-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -75,16 +75,18 @@ function renderList() {
   const term = normalize($('#management-search')?.value || '');
   const status = $('#management-status')?.value || 'all';
   const filtered = collections.filter((item) => (status === 'all' || item.status === status) && (!term || normalize(`${item.title} ${item.description} ${item.category} ${item.id}`).includes(term))).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || a.title.localeCompare(b.title, 'pt'));
+  const resultCount = $('#management-result-count');
+  if (resultCount) resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'colecção' : 'colecções'}`;
 
   if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state compact"><h3>Nenhum registo encontrado.</h3><p>Ajuste o filtro ou crie uma nova coleção.</p></div>';
+    list.innerHTML = `<div class="management-empty"><strong>${collections.length ? 'Nenhuma colecção corresponde à pesquisa.' : 'Ainda não existem colecções.'}</strong><p>${collections.length ? 'Altere os termos ou o estado seleccionado.' : 'Crie a primeira colecção para começar a organizar o catálogo.'}</p>${collections.length ? '' : '<button type="button" class="btn btn-green" data-create-first>Nova colecção</button>'}</div>`;
     return;
   }
 
   list.innerHTML = filtered.map((item) => `
     <article class="management-item ${item.status === 'archived' ? 'is-archived' : ''}">
-      <div class="management-item-cover">${item.cover ? `<img src="${escapeHtml(item.cover)}" alt="" loading="lazy">` : ''}</div>
-      <div class="management-item-main"><div class="collection-card-meta"><span>${escapeHtml(item.category)}</span><span class="status-badge ${item.status}">${item.status === 'published' ? 'Publicada' : 'Arquivada'}</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><small>Actualizada em ${formatDate(item.updatedAt)}</small></div>
+      <div class="management-item-cover">${item.cover ? `<img src="${escapeHtml(item.cover)}" alt="Capa de ${escapeHtml(item.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml((item.title || 'A').trim().charAt(0).toUpperCase())}</span>`}</div>
+      <div class="management-item-main"><div class="management-item-meta"><span class="management-category">${escapeHtml(item.category)}</span><span class="status-badge ${item.status}">${item.status === 'published' ? 'Publicada' : 'Arquivada'}</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><small>Actualizada em ${formatDate(item.updatedAt)} · Ordem ${Number(item.order) || 0}</small></div>
       <div class="management-item-actions"><button type="button" class="btn btn-quiet" data-edit="${escapeHtml(item.id)}">Editar</button><button type="button" class="btn btn-quiet" data-toggle="${escapeHtml(item.id)}">${item.status === 'published' ? 'Arquivar' : 'Publicar'}</button><button type="button" class="btn btn-danger" data-delete="${escapeHtml(item.id)}">Eliminar</button></div>
     </article>`).join('');
 }
@@ -177,10 +179,13 @@ async function handleCollectionSubmit(event) {
 }
 
 async function handleListAction(event) {
-  const editId = event.target.dataset.edit;
-  const toggleId = event.target.dataset.toggle;
-  const deleteId = event.target.dataset.delete;
+  const actionButton = event.target.closest('button[data-edit], button[data-toggle], button[data-delete]');
+  if (!actionButton) return;
+  const editId = actionButton.dataset.edit;
+  const toggleId = actionButton.dataset.toggle;
+  const deleteId = actionButton.dataset.delete;
   const collections = readCollections();
+  if (actionButton.dataset.createFirst !== undefined) { openEditor(); return; }
   if (editId) openEditor(collections.find((item) => item.id === editId));
   if (toggleId) {
     const item = collections.find((entry) => entry.id === toggleId);
@@ -326,7 +331,7 @@ async function githubFilesApi(action, payload = {}) {
   }
   if (!response.ok) {
     if (response.status === 401) throw new Error('Token GitHub inválido ou expirado. Gere um token novo e tente novamente.');
-    if (response.status === 403) throw new Error('GitHub recusou a operação. Confirme Contents: Read and write e o acesso ao repositório auroracommunityAO/AC.');
+    if (response.status === 403) throw new Error(`GitHub recusou a operação. Confirme Contents: Read and write e o acesso ao repositório ${GITHUB_REPOSITORY.owner}/${GITHUB_REPOSITORY.repo}.`);
     if (response.status === 404) throw new Error('Repositório ou caminho não encontrado. Confirme o token, a conta e a branch main.');
     if (response.status === 409) throw new Error('O ficheiro mudou no GitHub entretanto. Actualize o inventário, abra novamente o ficheiro e tente publicar outra vez.');
     if (response.status === 422) throw new Error(result.message || 'O GitHub não aceitou o conteúdo ou o caminho indicado.');
@@ -378,7 +383,7 @@ async function verifyGithubToken(token) {
     throw new Error('Não foi possível contactar o GitHub. Verifique a ligação, extensões de bloqueio e tente novamente.');
   }
   if (response.status === 401) throw new Error('Token GitHub inválido ou expirado.');
-  if (response.status === 404) throw new Error('O token não tem acesso ao repositório auroracommunityAO/AC ou o repositório não existe.');
+  if (response.status === 404) throw new Error(`O token não tem acesso ao repositório ${GITHUB_REPOSITORY.owner}/${GITHUB_REPOSITORY.repo} ou o repositório não existe.`);
   if (response.status === 403) throw new Error('GitHub recusou o token. Confirme a aprovação e as permissões do token.');
   if (!response.ok) throw new Error(result.message || 'Não foi possível validar o token GitHub.');
   if (!result.permissions?.push) throw new Error('O token foi aceite, mas não tem permissão de escrita. Active Contents: Read and write.');
@@ -584,6 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAccess();
   setupFileWorkspace();
   $('#new-collection')?.addEventListener('click', () => openEditor());
+  $('#management-list')?.addEventListener('click', (event) => { if (event.target.closest('[data-create-first]')) openEditor(); });
   $('#logout')?.addEventListener('click', () => { managementSessionToken = ''; repositoryFiles = []; window.location.reload(); });
   $('#management-search')?.addEventListener('input', renderList);
   $('#management-status')?.addEventListener('change', renderList);
