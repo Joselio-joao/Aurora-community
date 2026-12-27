@@ -38,7 +38,7 @@
                     <div>
                         <span class="section-tag">Área do proprietário</span>
                         <h1 class="section-title">Gestão do projecto</h1>
-                        <p class="section-desc">Organize as coleções da Aurora Flowers sem editar o código. Crie, reveja, publique ou arquive conteúdos e descarregue um índice pronto para integrar no repositório.</p>
+                        <p class="section-desc">Gira o catálogo da Aurora Flowers num único espaço. Crie coleções, actualize conteúdos, organize a ordem de apresentação e controle o que está publicado.</p>
                     </div>
                     <div class="management-milestone">
                         <span class="milestone-kicker">Marco da comunidade</span>
@@ -67,10 +67,11 @@
                 </div>
 
                 <div id="management-content" hidden>
-                    <div class="management-toolbar">
+                    <div class="management-toolbar management-toolbar-redesigned">
                         <div>
                             <span class="section-tag">Conteúdo</span>
-                            <h2 class="section-title">Coleções publicadas</h2>
+                            <h2 class="section-title">Catálogo de coleções</h2>
+                            <p class="management-toolbar-desc">Edite, organize e publique o conteúdo que aparece na página Coleções.</p>
                         </div>
                         <div class="management-actions">
                             <button id="new-collection" type="button" class="btn btn-green">Nova coleção <span aria-hidden="true">＋</span></button>
@@ -84,14 +85,16 @@
                         <div class="stat-card"><span>Arquivadas</span><strong id="stat-archived">0</strong></div>
                     </div>
 
-                    <div class="management-list-toolbar">
+                    <div class="management-list-toolbar management-filters">
                         <label class="search-field"><span class="sr-only">Pesquisar no inventário</span><input id="management-search" type="search" placeholder="Pesquisar no inventário…"></label>
                         <select id="management-status" aria-label="Filtrar por estado"><option value="all">Todos os estados</option><option value="published">Publicadas</option><option value="archived">Arquivadas</option></select>
                         <div class="file-actions"><button id="export-data" type="button" class="btn btn-quiet">Exportar JSON</button><label class="btn btn-quiet file-button">Importar JSON<input id="import-data" type="file" accept="application/json,.json" hidden></label></div>
                     </div>
                     <p id="management-message" class="form-message" role="status"></p>
+                    <div class="management-list-heading"><span>Catálogo</span><span id="management-result-count" aria-live="polite">0 coleções</span></div>
                     <div id="management-list" class="management-list"></div>
 
+                    <details class="file-tools-disclosure"><summary><span><strong>Ferramentas avançadas do repositório</strong><small>Editar ficheiros directamente no GitHub — utilização técnica</small></span><span class="disclosure-indicator" aria-hidden="true">＋</span></summary>
                     <section class="file-workspace" aria-labelledby="file-workspace-title">
                         <div class="workspace-heading">
                             <div>
@@ -125,6 +128,7 @@
                             </div>
                         </div>
                     </section>
+                    </details>
                 </div>
             </div>
         </section>
