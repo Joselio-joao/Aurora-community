@@ -1913,175 +1913,103 @@ main { min-width: 0; }
   .menu-toggle span, .aurora-mobile-navigation, .aurora-mobile-navigation > a { transition: none !important; }
 }
 
-
-/* PATCH 2026-12-28 — navegação compacta, sem quebra de linha no telemóvel */
-@media (max-width: 760px) {
-  html, body { overflow-x: clip; }
-  .site-header,
-  .site-header.home-header,
-  .site-header:not(.home-header) {
-    position: sticky !important;
-    top: 0 !important;
-    left: auto !important;
-    z-index: 100 !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: calc(.55rem + env(safe-area-inset-top)) 1rem .55rem !important;
-    transform: none !important;
-    border: 0 !important;
-    border-bottom: 1px solid rgba(29, 41, 40, .12) !important;
-    border-radius: 0 !important;
-    background: rgba(255, 253, 248, .97) !important;
-    box-shadow: 0 4px 16px rgba(20, 42, 32, .07) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    backdrop-filter: blur(16px) !important;
-  }
-  .site-header .header-container {
-    display: flex !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-  }
-  .site-header .brand-link {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    align-items: center !important;
-    gap: 10px !important;
-  }
-  .site-header .brand-logo,
-  .site-header.home-header .brand-logo {
-    display: block !important;
-    width: 34px !important;
-    height: 34px !important;
-    flex: 0 0 34px !important;
-  }
-  .site-header .brand-title,
-  .site-header.home-header .brand-title {
-    display: block !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-    color: #173b32 !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: .82rem !important;
-    font-weight: 700 !important;
-    letter-spacing: -.02em !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-  }
-  .site-header .header-nav,
-  .site-header.home-header .header-nav,
-  .site-header:not(.home-header) .header-nav {
-    display: none !important;
-  }
-  .site-header .menu-toggle {
-    display: inline-flex !important;
-    position: relative !important;
-    flex: 0 0 44px !important;
-    width: 44px !important;
-    height: 44px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 0 !important;
-    border: 1px solid rgba(23, 59, 50, .2) !important;
-    border-radius: 9px !important;
-    background: transparent !important;
-    color: #173b32 !important;
-  }
-  .home-page .site-header { top: 0 !important; }
-  .home-page .home-hero { min-height: 68svh; }
-  .home-page .home-hero-content { margin-top: 1.5rem !important; }
-}
+/* Navegação única e consolidada — todas as páginas Aurora */
+.site-header .menu-toggle { display: none; }
 @media (min-width: 761px) {
   .site-header .menu-toggle { display: none !important; }
   .site-header .header-nav { display: flex !important; }
 }
-
-
-/* PATCH 2026-12-28 — preservar o Liquid Glass original da Aurora */
 @media (max-width: 760px) {
-  .home-page .site-header {
+  html, body { overflow-x: clip; }
+  .site-header.home-header {
     position: absolute !important;
-    top: 1.15rem !important;
+    top: calc(.75rem + env(safe-area-inset-top)) !important;
     left: 50% !important;
     right: auto !important;
-    width: calc(100% - 2rem) !important;
+    z-index: 150 !important;
+    width: calc(100% - 1.25rem) !important;
     max-width: 720px !important;
     margin: 0 !important;
-    padding: .55rem .75rem !important;
+    padding: .5rem .7rem .5rem .8rem !important;
     transform: translateX(-50%) !important;
-    border: 1px solid rgba(255,255,255,.82) !important;
+    border: 1px solid rgba(255,255,255,.78) !important;
     border-radius: 999px !important;
     background: rgba(245,248,250,.72) !important;
     box-shadow: 0 10px 32px rgba(8,20,28,.16), inset 0 1px 0 rgba(255,255,255,.72) !important;
     -webkit-backdrop-filter: blur(26px) saturate(125%) !important;
     backdrop-filter: blur(26px) saturate(125%) !important;
   }
-  .home-page .site-header .header-container {
-    min-height: 48px !important;
-    gap: 12px !important;
+  .site-header .header-container {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
   }
-  .home-page .site-header .brand-link {
+  .site-header .brand-link {
+    display: flex !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
+    align-items: center !important;
+    gap: 9px !important;
   }
-  .home-page .site-header .brand-logo {
-    width: 38px !important;
-    height: 38px !important;
-    flex-basis: 38px !important;
-    border: 1px solid rgba(255,255,255,.9) !important;
-    box-shadow: none !important;
+  .site-header .brand-logo {
+    display: block !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
   }
-  .home-page .site-header .brand-title { color: #17212b !important; }
-  .home-page .site-header .menu-toggle {
-    width: 44px !important;
-    height: 44px !important;
-    flex: 0 0 44px !important;
+  .site-header .brand-title {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    color: #17212b !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: .8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -.02em !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .site-header .header-nav { display: none !important; }
+  .site-header .menu-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
     border: 1px solid rgba(30,45,55,.16) !important;
     border-radius: 50% !important;
     background: rgba(255,255,255,.28) !important;
     color: #17212b !important;
   }
-  .home-page .site-header .menu-toggle span {
-    background: currentColor !important;
-  }
+  .site-header .menu-toggle span { background: currentColor !important; }
+  .home-page .home-hero { min-height: 68svh; }
+  .home-page .home-hero-content { margin-top: 1.5rem; }
 }
-
-
-/* PATCH 2026-12-28 — painel lateral alinhado ao lado do botão de menu */
-@media (max-width: 760px) {
-  .aurora-mobile-navigation {
-    inset: 0 0 0 auto !important;
-    left: auto !important;
-    right: 0 !important;
-    border-right: 0 !important;
-    border-left: 1px solid rgba(148, 163, 184, .2) !important;
-    box-shadow: -18px 0 55px rgba(0, 0, 0, .24) !important;
-    transform: translateX(105%) !important;
-  }
-  .aurora-mobile-navigation.is-open {
-    transform: translateX(0) !important;
-  }
+@media (max-width: 380px) {
+  .site-header .brand-title { font-size: .72rem !important; }
+  .site-header .brand-logo { width: 32px !important; height: 32px !important; flex-basis: 32px !important; }
 }
-
-
-/* PATCH 2026-12-28 — corrigir definitivamente o lado do menu em TODAS as páginas.
-   O botão permanece no cabeçalho; o painel entra pela esquerda, como no Estuda+. */
-@media (max-width: 760px) {
-  .aurora-mobile-navigation {
-    inset: 0 auto 0 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    border-right: 1px solid rgba(148, 163, 184, .2) !important;
-    border-left: 0 !important;
-    box-shadow: 18px 0 55px rgba(0, 0, 0, .24) !important;
-    transform: translateX(-105%) !important;
-  }
-  .aurora-mobile-navigation.is-open {
-    transform: translateX(0) !important;
-  }
+.aurora-mobile-navigation {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  z-index: 210 !important;
+  transform: translateX(-105%) !important;
+  border-right: 1px solid rgba(148,163,184,.2) !important;
+  border-left: 0 !important;
+  box-shadow: 18px 0 55px rgba(0,0,0,.24) !important;
+}
+.aurora-mobile-navigation.is-open { transform: translateX(0) !important; }
+.aurora-nav-shade { z-index: 200 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .aurora-mobile-navigation, .aurora-mobile-navigation > a, .menu-toggle span { transition: none !important; }
 }
