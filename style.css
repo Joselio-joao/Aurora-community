@@ -108,3 +108,20 @@ body{overflow-x:clip}
 .flowers-collections .card-body h3{font-size:17px}
 .flowers-collections .card-body p{font-size:12px;-webkit-line-clamp:3}
 @media(max-width:760px){.flowers-collections{padding-top:28px;padding-bottom:44px}.flowers-collections .collection-card{flex-basis:148px}.flowers-collections .card-cover{height:104px;min-height:104px;aspect-ratio:16/11}.flowers-collections .card-body{padding:10px}.flowers-collections .card-body h3{font-size:15px}}
+
+/* Editor de coleções */
+.collection-modal[hidden]{display:none!important}
+.collection-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px}
+.collection-modal-shade{position:absolute;inset:0;background:rgba(12,25,19,.52)}
+.collection-modal-panel{position:relative;width:min(620px,100%);max-height:min(90vh,850px);overflow:auto;padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 70px rgba(0,0,0,.2)}
+.management-form{display:grid;gap:9px}
+.management-form label{font-size:13px;font-weight:700;color:var(--ink)}
+.management-form input,.management-form textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.management-form textarea{resize:vertical}
+.management-form button,.collection-modal-panel .catalog-head button{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:#f6f8f6;color:var(--ink)}
+#current-cover img{width:100px;height:100px;object-fit:cover;border-radius:8px}
+.management-item-cover img{width:76px;height:76px;object-fit:cover;border-radius:8px}
+.management-item-main{flex:1;min-width:0}
+.management-item-main h3{margin:4px 0}
+.management-item-main p{margin:0;color:var(--muted);font-size:13px}
+@media(max-width:600px){.collection-modal{padding:8px}.collection-modal-panel{padding:16px}.management-toolbar{flex-direction:column}.management-actions{width:100%}.management-actions>*{flex:1}.management-item{gap:12px}}
