@@ -59,3 +59,43 @@ body{overflow-x:clip}
  .collection-card:hover .card-cover img{transform:none}
  .card-cover img,.mobile-drawer,.mobile-shade{transition:none}
 }
+
+/* Página institucional Aurora */
+.about-page{overflow:clip}
+.about-hero{padding-top:clamp(58px,10vw,118px);padding-bottom:clamp(48px,8vw,88px)}
+.about-hero h1{max-width:900px;margin:13px 0 18px;font-size:clamp(48px,8.5vw,94px);line-height:.98;letter-spacing:-.065em}
+.about-hero h1 span{display:block;color:var(--green)}
+.about-lead{max-width:650px;margin:0 0 25px;color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.7}
+.about-section{padding-top:clamp(42px,7vw,76px);padding-bottom:clamp(42px,7vw,76px)}
+.about-section-heading{max-width:760px;margin-bottom:24px}
+.about-section-heading h2,.about-cta h2{margin:8px 0 0;font-size:clamp(29px,4.5vw,48px);line-height:1.12;letter-spacing:-.045em}
+.about-section-heading>p,.about-copy{max-width:720px;color:var(--muted);font-size:15px;line-height:1.8}
+.about-copy{font-size:clamp(16px,2vw,19px)}
+.about-objectives{background:var(--surface)}
+.objective-list{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.objective-list li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding:21px 0;border-bottom:1px solid var(--line)}
+.objective-list li>span{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.1em;padding-top:4px}
+.objective-list h3{margin:0 0 5px;font-size:18px;line-height:1.3}
+.objective-list p{max-width:690px;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.value-list{display:flex;flex-wrap:wrap;gap:0 25px;list-style:none;margin:25px 0 0;padding:0}
+.value-list li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:650}
+.about-team{background:var(--surface)}
+.team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px;list-style:none;margin:25px 0 0;padding:0;border-top:1px solid var(--line)}
+.team-list li{min-width:0;padding:17px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,2vw,18px);font-weight:650}
+.about-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding-top:60px;padding-bottom:65px}
+.about-cta h2{max-width:600px}
+.about-cta nav{display:flex;flex-direction:column;gap:12px;min-width:160px}
+.about-cta nav a{color:var(--green);font-size:13px;font-weight:700}
+.about-cta nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+ .about-hero{padding-top:48px;padding-bottom:42px}
+ .about-hero h1{font-size:clamp(45px,13vw,66px)}
+ .about-section{padding-top:42px;padding-bottom:42px}
+ .objective-list li{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:17px 0}
+ .objective-list h3{font-size:16px}
+ .objective-list p{font-size:12px}
+ .team-list{grid-template-columns:1fr;gap:0}
+ .team-list li{padding:14px 0}
+ .about-cta{grid-template-columns:1fr;gap:22px;padding-top:44px;padding-bottom:48px}
+ .about-cta nav{gap:10px}
+}
