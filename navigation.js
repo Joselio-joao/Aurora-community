@@ -14,6 +14,13 @@
   drawer.className = "aurora-mobile-navigation";
   drawer.id = "aurora-mobile-navigation";
   drawer.setAttribute("aria-label", "Navegação principal");
+  // Fix the drawer to the physical left edge, independent of page direction.
+  drawer.style.setProperty("position", "fixed", "important");
+  drawer.style.setProperty("left", "0", "important");
+  drawer.style.setProperty("right", "auto", "important");
+  drawer.style.setProperty("inset-inline-start", "0", "important");
+  drawer.style.setProperty("inset-inline-end", "auto", "important");
+  drawer.style.setProperty("direction", "ltr", "important");
   drawer.setAttribute("aria-hidden", "true");
   drawer.inert = true;
 
@@ -59,7 +66,10 @@
     shade.setAttribute("aria-hidden", "false");
     drawer.inert = false;
     drawer.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(() => drawer.classList.add("is-open"));
+    requestAnimationFrame(() => {
+      drawer.classList.add("is-open");
+      drawer.style.setProperty("transform", "translate3d(0, 0, 0)", "important");
+    });
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fechar navegação");
     close.focus();
@@ -68,6 +78,7 @@
   function closeMenu(restoreFocus = true) {
     const wasOpen = toggle.getAttribute("aria-expanded") === "true";
     drawer.classList.remove("is-open");
+    drawer.style.setProperty("transform", "translate3d(-110%, 0, 0)", "important");
     drawer.inert = true;
     drawer.setAttribute("aria-hidden", "true");
     shade.hidden = true;
