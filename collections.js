@@ -1,95 +1,82 @@
-const PUBLIC_COLLECTIONS_FILE = 'content/colecoes.json';
-const DEFAULT_COLLECTIONS = [];
-let publicCollections = [];
-let publicCollectionsLoadError = '';
+(() => {
+  "use strict";
+  const dataUrl = "content/colecoes.json?v=20261228-rebuild1";
+  const grid = document.getElementById("collections-grid");
+  const empty = document.getElementById("collections-empty");
+  const count = document.getElementById("collection-count");
+  const search = document.getElementById("collection-search");
+  const category = document.getElementById("collection-category");
+  const toggle = document.querySelector(".menu-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  const shade = document.getElementById("mobile-shade");
+  const close = document.querySelector(".drawer-close");
+  let collections = [];
 
-function publicCollectionsUrl() {
-  const url = new URL(PUBLIC_COLLECTIONS_FILE, document.baseURI);
-  url.searchParams.set('v', Date.now().toString());
-  return url.href;
-}
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const normalize = value => String(value ?? "").toLocaleLowerCase("pt-PT").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
-function readCollections() {
-  return Array.isArray(publicCollections) ? publicCollections : DEFAULT_COLLECTIONS;
-}
-
-function escapeHtml(value = '') {
-  return String(value).replace(/[&<>'"]/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
-  }[character]));
-}
-
-function renderCollections() {
-  const grid = document.querySelector('#collections-grid');
-  const emptyState = document.querySelector('#collections-empty');
-  const count = document.querySelector('#collection-count');
-  const searchInput = document.querySelector('#collection-search');
-  const categorySelect = document.querySelector('#collection-category');
-  if (!grid || !emptyState || !count) return;
-
-  const allCollections = readCollections();
-  const published = allCollections.filter((collection) => collection.status === 'published');
-  const categories = [...new Set(published.map((collection) => collection.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
-  const currentCategory = categorySelect?.value || '';
-  if (categorySelect) {
-    categorySelect.innerHTML = '<option value="">Todas as categorias</option>' + categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
-    categorySelect.value = categories.includes(currentCategory) ? currentCategory : '';
+  function render() {
+    if (!grid) return;
+    const term = normalize(search?.value.trim());
+    const selected = category?.value || "";
+    const visible = collections.filter(item => item.status === "published")
+      .filter(item => !selected || item.category === selected)
+      .filter(item => !term || normalize([item.title,item.description,item.category].join(" ")).includes(term))
+      .sort((a,b) => (Number(a.order)||0)-(Number(b.order)||0) || String(a.title).localeCompare(String(b.title),"pt"));
+    count.textContent = visible.length + (visible.length === 1 ? " coleção" : " coleções");
+    grid.innerHTML = visible.map(item => {
+      const title = escapeHTML(item.title || "Coleção");
+      const action = item.externalUrl
+        ? '<a href="' + escapeHTML(item.externalUrl) + '" target="_blank" rel="noopener noreferrer">Abrir coleção</a>'
+        : '<span>Publicada pela Aurora</span>';
+      return '<article class="collection-card"><div class="card-cover" aria-hidden="true"><span>' + title + '</span></div><div class="card-body"><span class="card-category">' + escapeHTML(item.category || "Coleção") + '</span><h3>' + title + '</h3><p>' + escapeHTML(item.description || "") + '</p><div class="card-action">' + action + '</div></div></article>';
+    }).join("");
+    empty.hidden = visible.length > 0;
+    grid.hidden = visible.length === 0;
+    if (!visible.length) {
+      empty.querySelector("h3").textContent = term || selected ? "Não encontrámos essa coleção." : "Ainda não existem coleções publicadas.";
+      empty.querySelector("p").textContent = "Experimente outra pesquisa ou categoria.";
+    }
   }
 
-  const term = (searchInput?.value || '').trim().toLocaleLowerCase('pt-PT');
-  const selectedCategory = categorySelect?.value || '';
-  const filtered = published
-    .filter((collection) => !selectedCategory || collection.category === selectedCategory)
-    .filter((collection) => !term || `${collection.title} ${collection.description} ${collection.category}`.toLocaleLowerCase('pt-PT').includes(term))
-    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || a.title.localeCompare(b.title, 'pt'));
-
-  count.textContent = `${filtered.length} ${filtered.length === 1 ? 'coleção' : 'coleções'}`;
-  grid.innerHTML = filtered.map((collection) => {
-    const cover = collection.cover
-      ? `<img src="${escapeHtml(collection.cover)}" alt="Capa da coleção ${escapeHtml(collection.title)}" class="collection-card-cover" loading="lazy" decoding="async">`
-      : '<div class="collection-card-cover collection-card-cover-fallback" aria-hidden="true"></div>';
-    const externalLink = collection.externalUrl
-      ? `<a href="${escapeHtml(collection.externalUrl)}" target="_blank" rel="noopener noreferrer" class="text-link">Ver coleção</a>`
-      : '<span class="collection-card-status">Publicada pela Aurora</span>';
-    return `<article class="collection-card">${cover}<div class="collection-card-body"><div class="collection-card-meta"><span>${escapeHtml(collection.category || 'Coleção')}</span></div><h3>${escapeHtml(collection.title)}</h3><p>${escapeHtml(collection.description)}</p><div class="collection-card-footer">${externalLink}</div></div></article>`;
-  }).join('');
-
-  const shouldShowEmpty = filtered.length === 0;
-  emptyState.hidden = !shouldShowEmpty;
-  grid.hidden = shouldShowEmpty;
-  const heading = emptyState.querySelector('h3');
-  const description = emptyState.querySelector('p');
-  if (publicCollectionsLoadError) {
-    heading.textContent = 'Não foi possível carregar as coleções.';
-    description.textContent = publicCollectionsLoadError;
-  } else if (shouldShowEmpty && (term || selectedCategory)) {
-    heading.textContent = 'Não encontrámos essa coleção.';
-    description.textContent = 'Tente ajustar a pesquisa ou escolher outra categoria.';
-  } else if (shouldShowEmpty) {
-    heading.textContent = 'Ainda estamos a preparar esta página.';
-    description.textContent = 'As próximas coleções da Aurora Flowers aparecerão aqui assim que forem publicadas.';
+  async function load() {
+    try {
+      const response = await fetch(dataUrl, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      collections = Array.isArray(payload) ? payload : payload.collections;
+      if (!Array.isArray(collections)) throw new Error("Formato de dados inválido");
+      const categories = [...new Set(collections.filter(x => x.status === "published").map(x => x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+      category.innerHTML = '<option value="">Todas as categorias</option>' + categories.map(x=>'<option value="' + escapeHTML(x) + '">' + escapeHTML(x) + '</option>').join("");
+      render();
+    } catch (error) {
+      console.error("Falha ao carregar coleções", error);
+      count.textContent = "Indisponível";
+      empty.hidden = false;
+      empty.querySelector("h3").textContent = "Não foi possível carregar as coleções.";
+      empty.querySelector("p").textContent = "Verifique a ligação e tente novamente.";
+      grid.hidden = true;
+    }
   }
-}
 
-async function loadPublicCollections() {
-  publicCollectionsLoadError = '';
-  try {
-    const response = await fetch(publicCollectionsUrl(), { cache: 'no-store', headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error(`O ficheiro público respondeu com HTTP ${response.status}.`);
-    const payload = await response.json();
-    const items = Array.isArray(payload) ? payload : payload.collections;
-    if (!Array.isArray(items)) throw new Error('O ficheiro público não contém uma lista válida de coleções.');
-    publicCollections = items;
-  } catch (error) {
-    publicCollections = [];
-    publicCollectionsLoadError = 'Tente novamente mais tarde. A equipa Aurora está a actualizar o catálogo.';
-    console.error('Falha ao carregar as coleções públicas:', error);
+  search?.addEventListener("input", render);
+  category?.addEventListener("change", render);
+
+  function setMenu(open) {
+    drawer.classList.toggle("open", open);
+    shade.classList.toggle("open", open);
+    shade.hidden = !open;
+    drawer.inert = !open;
+    drawer.setAttribute("aria-hidden", String(!open));
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    document.body.classList.toggle("menu-open", open);
+    if (open) close.focus(); else toggle.focus();
   }
-  renderCollections();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadPublicCollections();
-  document.querySelector('#collection-search')?.addEventListener('input', renderCollections);
-  document.querySelector('#collection-category')?.addEventListener('change', renderCollections);
-});
+  toggle?.addEventListener("click",()=>setMenu(toggle.getAttribute("aria-expanded")!=="true"));
+  close?.addEventListener("click",()=>setMenu(false));
+  shade?.addEventListener("click",()=>setMenu(false));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape" && toggle?.getAttribute("aria-expanded")==="true")setMenu(false)});
+  drawer?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{drawer.inert=true;document.body.classList.remove("menu-open")}));
+  load();
+})();
