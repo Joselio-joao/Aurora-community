@@ -101,3 +101,29 @@ html{scroll-padding-top:5rem}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Project mobile: remove o espaço vazio excessivo após as ações da secção Continuidade. */
+.project-page .section-cyan {
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+}
+.project-page .section-cyan .section-container {
+  padding-block: 0;
+}
+.project-page .section-cyan .cta-container {
+  margin: 1.5rem auto 0;
+}
+@media (max-width: 760px) {
+  .project-page .section-cyan {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+    min-height: 0;
+  }
+  .project-page .section-cyan .cta-container {
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+    gap: .75rem;
+  }
+  .project-page .section-cyan .section-desc {
+    margin-bottom: 0;
+  }
+}
