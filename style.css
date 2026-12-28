@@ -2068,3 +2068,22 @@ main { min-width: 0; }
 @media (max-width: 760px) {
   .site-header .menu-toggle { z-index: 150 !important; }
 }
+
+
+/* Aurora mobile drawer — abre do mesmo lado do botão hambúrguer (direita) */
+@media (max-width: 760px) {
+  .aurora-mobile-navigation {
+    left: auto !important;
+    right: 0 !important;
+    inset: 0 0 0 auto !important;
+    transform: translate3d(101%, 0, 0) !important;
+    transform-origin: right center !important;
+    border-right: 0 !important;
+    border-left: 1px solid rgba(37,55,46,.14) !important;
+  }
+  .aurora-mobile-navigation.is-open {
+    left: auto !important;
+    right: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
