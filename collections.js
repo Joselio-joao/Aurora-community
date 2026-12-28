@@ -29,7 +29,8 @@
       const action = item.externalUrl
         ? '<a href="' + escapeHTML(item.externalUrl) + '" target="_blank" rel="noopener noreferrer">Abrir coleção</a>'
         : '<span>Publicada pela Aurora</span>';
-      return '<article class="collection-card"><div class="card-cover" aria-hidden="true"><span>' + title + '</span></div><div class="card-body"><span class="card-category">' + escapeHTML(item.category || "Coleção") + '</span><h3>' + title + '</h3><p>' + escapeHTML(item.description || "") + '</p><div class="card-action">' + action + '</div></div></article>';
+      const cover = item.cover ? '<div class="card-cover"><img src="' + escapeHTML(item.cover) + '" alt="Capa da coleção ' + title + '" loading="lazy" decoding="async" width="720" height="405"></div>' : '<div class="card-cover card-cover-fallback" aria-hidden="true"><span>' + title + '</span></div>';
+      return '<article class="collection-card">' + cover + '<div class="card-body"><span class="card-category">' + escapeHTML(item.category || "Coleção") + '</span><h3>' + title + '</h3><p>' + escapeHTML(item.description || "") + '</p><div class="card-action">' + action + '</div></div></article>';
     }).join("");
     empty.hidden = visible.length > 0;
     grid.hidden = visible.length === 0;
