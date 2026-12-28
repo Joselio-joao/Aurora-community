@@ -99,3 +99,12 @@ body{overflow-x:clip}
  .about-cta{grid-template-columns:1fr;gap:22px;padding-top:44px;padding-bottom:48px}
  .about-cta nav{gap:10px}
 }
+
+/* Aurora Flowers: coleções integradas com capas compactas */
+.flowers-collections{padding-top:36px;padding-bottom:64px;border-top:1px solid var(--line)}
+.flowers-collections .collection-card{flex:0 0 190px;min-height:0}
+.flowers-collections .card-cover{height:124px;min-height:124px;aspect-ratio:16/10}
+.flowers-collections .card-body{padding:12px}
+.flowers-collections .card-body h3{font-size:17px}
+.flowers-collections .card-body p{font-size:12px;-webkit-line-clamp:3}
+@media(max-width:760px){.flowers-collections{padding-top:28px;padding-bottom:44px}.flowers-collections .collection-card{flex-basis:148px}.flowers-collections .card-cover{height:104px;min-height:104px;aspect-ratio:16/11}.flowers-collections .card-body{padding:10px}.flowers-collections .card-body h3{font-size:15px}}
