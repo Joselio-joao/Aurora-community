@@ -25,12 +25,12 @@
     position: "fixed",
     top: "0",
     bottom: "0",
-    left: "0",
-    right: "auto",
+    left: "auto",
+    right: "0",
     marginLeft: "0",
     marginRight: "auto",
-    transform: "translate3d(-101%, 0, 0)",
-    transformOrigin: "left center",
+    transform: "translate3d(101%, 0, 0)",
+    transformOrigin: "right center",
     willChange: "transform"
   });
 
@@ -91,7 +91,7 @@
   function closeMenu(restoreFocus = true) {
     const wasOpen = toggle.getAttribute("aria-expanded") === "true";
     drawer.classList.remove("is-open");
-    drawer.style.transform = "translate3d(-101%, 0, 0)";
+    drawer.style.transform = "translate3d(101%, 0, 0)";
     drawer.inert = true;
     drawer.setAttribute("aria-hidden", "true");
     shade.hidden = true;
