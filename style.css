@@ -125,3 +125,12 @@ body{overflow-x:clip}
 .management-item-main h3{margin:4px 0}
 .management-item-main p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:600px){.collection-modal{padding:8px}.collection-modal-panel{padding:16px}.management-toolbar{flex-direction:column}.management-actions{width:100%}.management-actions>*{flex:1}.management-item{gap:12px}}
+
+/* Acesso protegido à gestão Aurora */
+.admin-access{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin:0 0 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.admin-access label{grid-column:1/-1;font-size:13px;font-weight:700}
+.admin-access input{min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#17221c}
+.admin-access button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:8px;background:#f2f5f2;color:#17221c}
+.admin-access p{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px}
+.admin-access [hidden]{display:none!important}
+@media(max-width:620px){.admin-access{grid-template-columns:1fr 1fr}.admin-access input{grid-column:1/-1}.admin-access p{grid-column:1/-1}}
